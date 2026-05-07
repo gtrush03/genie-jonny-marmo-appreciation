@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>marmo. — an unofficial appreciation page</title>
+  <meta name="description" content="A shrine to marmo, the jelly user. Unofficial. Made with love.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="marmo. an appreciation page">
+  <meta property="og:description" content="A shrine to marmo, the jelly user. Unofficial. Made with love.">
+  <meta property="og:image" content="/assets/hero.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #fff4e6;
+      --bg1: #fffdfa;
+      --bg2: #ffffff;
+      --ink0: #1a1208;
+      --ink1: #3c3429;
+      --ink-mute: #81786c;
+      --line: #ddd2c5;
+      --line-strong: #bab0a3;
+      --accent: #ff5a36;
+      --accent-soft: #ffb6a0;
+      --display: 'Fraunces', Georgia, serif;
+      --body: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(16px, 0.4vw + 14px, 18px); line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    /* Subtle paper grain */
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' /><feColorMatrix values='0 0 0 0 0.10 0 0 0 0 0.07 0 0 0 0 0.03 0 0 0 .8 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/></svg>");
+      opacity: .07; mix-blend-mode: multiply;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrow { max-width: 720px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+    a { color: inherit; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 16px clamp(20px, 4vw, 32px);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 92%, transparent), color-mix(in srgb, var(--bg0) 30%, transparent));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+    }
+    nav .brand {
+      font-family: var(--display); font-weight: 800; color: var(--ink0);
+      text-decoration: none; font-size: 18px; letter-spacing: -0.01em;
+      font-style: italic;
+    }
+    nav .brand .dot { color: var(--accent); }
+    nav .meta {
+      font-family: var(--mono); font-size: 10.5px;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-mute);
+    }
+    nav .meta b { color: var(--accent); font-weight: 600; }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: flex-end;
+      padding: 0 0 clamp(56px, 8vw, 96px); overflow: hidden; z-index: 0;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 60% 30%, transparent 0%, color-mix(in srgb, var(--bg0) 25%, transparent) 50%, var(--bg0) 100%),
+        linear-gradient(to bottom, transparent 50%, var(--bg0) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 0 clamp(20px, 4vw, 32px); max-width: 980px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink1);
+      padding: 8px 14px;
+      background: color-mix(in srgb, var(--bg2) 80%, transparent);
+      border: 1px solid var(--accent-soft); border-radius: 999px;
+    }
+    .kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(54px, 11vw, 138px); line-height: 0.94; letter-spacing: -0.035em;
+      font-weight: 600;
+      margin-top: 24px;
+    }
+    .hero h1 .it { font-style: italic; font-weight: 400; color: var(--accent); padding-right: 0.05em; }
+    .hero h1 .marmo {
+      font-style: italic; font-weight: 800;
+      background-image: linear-gradient(to right, var(--ink0) 0%, var(--ink0) 60%, var(--accent) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero .lede {
+      color: var(--ink1); margin-top: 28px;
+      font-size: clamp(18px, 1vw + 14px, 22px);
+      max-width: 56ch; line-height: 1.5;
+    }
+    .hero .pfp-row {
+      display: flex; align-items: center; gap: 14px;
+      margin-top: 36px; flex-wrap: wrap;
+    }
+    .pfp {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--bg2);
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      box-shadow: 0 6px 22px -8px rgba(255,90,54,.45);
+    }
+    .pfp-label { display: flex; flex-direction: column; gap: 3px; }
+    .pfp-label .handle { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+    .pfp-label .name { font-family: var(--display); font-size: 18px; font-style: italic; }
+
+    /* Asterism divider */
+    .aster {
+      display: flex; justify-content: center; align-items: center;
+      padding: 60px 0;
+      color: var(--accent); letter-spacing: 0.6em;
+      font-size: 14px;
+    }
+    .aster::before, .aster::after {
+      content: ""; flex: 0 1 80px; height: 1px; background: var(--line-strong); margin: 0 24px;
+    }
+
+    /* Section base */
+    section.composed { position: relative; z-index: 2; padding: clamp(72px, 10vw, 128px) 0; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--ink-mute); margin-bottom: 16px;
+    }
+    .eyebrow .roman { color: var(--accent); margin-right: 10px; font-weight: 600; }
+    .composed h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(34px, 5.4vw, 64px);
+      line-height: 1.04; letter-spacing: -0.025em;
+      font-style: italic;
+      margin-bottom: 26px;
+    }
+    .composed h2 em { font-style: normal; color: var(--accent); }
+    .composed p { color: var(--ink1); }
+    .composed p + p { margin-top: 18px; }
+
+    /* I — Narrative quote with drop cap */
+    .narr { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
+    @media (min-width: 880px) { .narr { grid-template-columns: 1fr 320px; gap: 64px; } }
+    .narr p::first-letter {
+      font-family: var(--display); font-style: italic;
+      font-size: 4.4em; float: left; line-height: 0.85;
+      padding: 8px 14px 0 0; color: var(--accent); font-weight: 800;
+    }
+    .narr-illus {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      border-radius: 4px; box-shadow: 0 30px 60px -40px rgba(26,18,8,.4);
+      transform: rotate(1.5deg);
+    }
+
+    /* II — Three pillars */
+    .pillars { display: grid; gap: 28px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .pillars { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+    .pillar {
+      padding: 28px;
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 4px;
+    }
+    .pillar h3 {
+      font-family: var(--display); font-style: italic; font-weight: 600;
+      font-size: 24px; letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    .pillar h3::before {
+      content: counter(pillar, lower-roman) ".";
+      font-family: var(--mono); font-style: normal; font-weight: 600;
+      font-size: 12px; color: var(--accent);
+      margin-right: 10px; vertical-align: 1px; letter-spacing: 0.1em;
+    }
+    .pillars { counter-reset: pillar; }
+    .pillar { counter-increment: pillar; }
+    .pillar p { color: var(--ink1); font-size: 15.5px; line-height: 1.6; }
+
+    /* III — Archive folios */
+    .folios { display: grid; gap: 18px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .folios { grid-template-columns: 1fr 1fr; } }
+    .folio {
+      display: flex; gap: 22px; align-items: flex-start;
+      padding: 26px 28px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      text-decoration: none; color: inherit;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      position: relative;
+    }
+    .folio:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -28px rgba(26,18,8,.35); border-color: var(--accent-soft); }
+    .folio .label {
+      flex: 0 0 auto;
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600;
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      padding: 4px 0;
+    }
+    .folio .body { flex: 1; }
+    .folio h3 {
+      font-family: var(--display); font-weight: 600;
+      font-size: 20px; line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .folio .note { font-size: 14px; color: var(--ink-mute); }
+    .folio .arrow { color: var(--accent); font-family: var(--mono); font-size: 14px; margin-top: 10px; display: inline-block; }
+
+    /* III-archive image strip */
+    .strip { padding: 24px 0 80px; }
+    .strip img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 4px; opacity: .92; }
+
+    /* IV — pull quote */
+    .pq {
+      background: var(--bg1);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .pq blockquote {
+      font-family: var(--display); font-style: italic; font-weight: 500;
+      font-size: clamp(30px, 5vw, 60px); line-height: 1.18; letter-spacing: -0.02em;
+      max-width: 22ch; margin: 0 auto;
+    }
+    .pq blockquote em { font-style: normal; color: var(--accent); }
+    .pq cite {
+      display: block; margin-top: 30px; font-style: normal;
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-mute);
+    }
+
+    /* V — stat block */
+    .stats { display: grid; gap: 24px; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); gap: 32px; } }
+    .stat {
+      border-left: 2px solid var(--accent);
+      padding: 6px 0 6px 18px;
+    }
+    .stat .v {
+      font-family: var(--display); font-style: italic; font-weight: 600;
+      font-size: clamp(36px, 5vw, 56px); line-height: 1;
+      color: var(--ink0); letter-spacing: -0.02em;
+      font-feature-settings: "tnum","zero";
+    }
+    .stat .l {
+      font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-mute); margin-top: 10px; line-height: 1.3;
+    }
+
+    /* VI — manifesto / dedication */
+    .manifesto {
+      background:
+        linear-gradient(to bottom right, color-mix(in srgb, var(--accent) 6%, transparent), transparent 60%);
+    }
+    .manifesto p { font-size: clamp(18px, 1.2vw + 14px, 22px); line-height: 1.6; color: var(--ink0); }
+    .signature {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-top: 36px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+    .signature::before {
+      content: "✦"; color: var(--accent); font-size: 18px; letter-spacing: 0;
+    }
+
+    /* CTA band */
+    .cta {
+      text-align: center;
+      padding: clamp(80px, 12vw, 130px) 0;
+      border-top: 1px solid var(--line);
+    }
+    .cta h2 { font-style: italic; }
+    .cta p { color: var(--ink1); margin: 18px auto 0; max-width: 50ch; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 52px; padding: 0 26px;
+      border-radius: 6px; font-weight: 500; font-size: 15px;
+      text-decoration: none; transition: transform .2s ease, background .2s ease;
+      margin-top: 32px;
+      font-family: var(--body);
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); }
+    .btn-primary:hover { transform: translateY(-1px); background: #e8421e; }
+    .btn .arr { font-family: var(--mono); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 48px 0 96px;
+      background: var(--bg0);
+      position: relative; z-index: 2;
+    }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer .links a { color: var(--ink1); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    footer .links a:hover { color: var(--accent); border-color: var(--accent); }
+    footer .made {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute);
+      max-width: 36ch; line-height: 1.7;
+    }
+    footer .made b { color: var(--accent); font-weight: 600; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(24px); animation: rev .9s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      @keyframes rev { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    /* Topic finishing — pastoral / handmade feel */
+    .composed h2 em.straight { font-style: normal; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">marmo<span class="dot">.</span></a>
+  <span class="meta">A SHRINE · UNOFFICIAL · MADE WITH <b>♥</b></span>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><img src="/assets/hero.jpg" alt="A hand-stamped certificate of appreciation with a vermilion wax seal on cream paper"></div>
+  <div class="hero-content">
+    <span class="kicker"><span class="dot"></span>A SHRINE · UNOFFICIAL · MADE WITH LOVE</span>
+    <h1><span class="marmo">marmo.</span><br><span class="it">the</span> jelly user.</h1>
+    <p class="lede">an unofficial fan tribute to mark mollé — the philosopher-poster on jellyjelly who turns a 60-second video into a treatise on hermeneutics, then a pizza take, then a website idea, all before lunch.</p>
+    <div class="pfp-row">
+      <img class="pfp" src="/assets/marmo-pfp.jpg" alt="marmo's profile picture">
+      <div class="pfp-label">
+        <span class="handle">@marmo · jellyjelly</span>
+        <span class="name">mark mollé · wobbles badge №66</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="aster">✦ ✦ ✦</div>
+
+<!-- I — narrative quote -->
+<section class="composed reveal" id="why">
+  <div class="narrow">
+    <div class="eyebrow"><span class="roman">I.</span>THE THESIS</div>
+    <h2>this site exists because somebody had to say it.</h2>
+    <div class="narr">
+      <div>
+        <p>marmo posts the way other people think. fifty-some jellies in a single week, each one a fully-formed little argument: caillois' four categories of play, mapped onto jellies. dialectical social media as the cure for screaming-into-the-canyon discourse. transformative experiential therapies versus your incrementalist CBT. hermeneutics — schleiermacher, gadamer, ricoeur, dilthey — explained at the rate of an espresso.</p>
+        <p>most of what we call "content" online is performance. marmo's jellies feel like a person actually thinking out loud, on purpose, and trusting that the camera will keep up. he calls them "random unfiltered spews." we call them required viewing.</p>
+      </div>
+      <img class="narr-illus" src="/assets/s1.jpg" alt="An abstract painterly silhouette in cream and ink with a single vermilion highlight">
+    </div>
+  </div>
+</section>
+
+<!-- II — three pillars -->
+<section class="composed reveal">
+  <div class="wrap">
+    <div class="eyebrow narrow" style="padding:0 clamp(20px,4vw,32px); margin-bottom:32px;"><span class="roman">II.</span>THE CASE</div>
+    <div class="narrow" style="margin-bottom:48px;"><h2>why marmo is, in fact, <em>that guy</em>.</h2></div>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>the consistency</h3>
+        <p>he is, by his own admission, beating ekram in the post-count race — and openly auditing the methodology of the leaderboard for not separating aggregate jelly time from raw post count. (he has a lot of drafts. he stands by them.) the man shows up.</p>
+      </div>
+      <div class="pillar">
+        <h3>the craft</h3>
+        <p>most jellies are vibes. marmo's are footnoted. one minute he's diagramming roger caillois' agon/alea/mimicry/ilinx onto the game of jellies; the next he's pitching a website on top-solana-apps-by-transactions. the brain refuses to idle.</p>
+      </div>
+      <div class="pillar">
+        <h3>the vibe</h3>
+        <p>warm, recursive, slightly tongue-in-cheek, deeply sincere underneath. he coined "dialectical social media" — a pun on the DSM — to describe the feeling of being heard by an agent instead of screaming into the boy, the abyss, the cavernous zone of the timeline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- III — archive folios -->
+<section class="composed reveal">
+  <div class="wrap">
+    <div class="narrow" style="padding-left:0; padding-right:0;">
+      <div class="eyebrow"><span class="roman">III.</span>THE RECEIPTS</div>
+      <h2>selected works &amp; moments</h2>
+      <p style="margin-bottom:36px;">a small, lovingly-curated folio of jellies that capture the marmo project. expand at will.</p>
+    </div>
+    <div class="folios">
+      <a class="folio" href="https://jellyjelly.com/watch/01KR1V0DCC2M5SJAYTJ2R3AJGC" target="_blank" rel="noopener">
+        <span class="label">FOLIO 01</span>
+        <span class="body">
+          <h3>transformative vs. incremental therapies — a single-take treatise.</h3>
+          <p class="note">"they intend to orchestrate an epiphany — a profound epiphany that changes your reception." memory reconsolidation, arachnophobia, little miss muffet, all in 60 seconds.</p>
+          <span class="arrow">watch on jelly →</span>
+        </span>
+      </a>
+      <a class="folio" href="https://jellyjelly.com/watch/01KR19K9YK9RKG47PB6JJX06KB" target="_blank" rel="noopener">
+        <span class="label">FOLIO 02</span>
+        <span class="body">
+          <h3>"dialectical social media" — coining a term, on camera.</h3>
+          <p class="note">a pun on the DSM. the experience of speaking into the boy, the abyss, the cavernous zone — versus actually being heard. this is what new internet feels like.</p>
+          <span class="arrow">watch on jelly →</span>
+        </span>
+      </a>
+      <a class="folio" href="https://jellyjelly.com/watch/01KR18DVPH00ZYRZCJVED89AE8" target="_blank" rel="noopener">
+        <span class="label">FOLIO 03</span>
+        <span class="body">
+          <h3>roger caillois' game theory, applied to jellies.</h3>
+          <p class="note">agon, alea, mimicry, ilinx. is jelly a skill game? a chance game? a vertigo game? "it's a combination." he's right. nobody else was going to say this.</p>
+          <span class="arrow">watch on jelly →</span>
+        </span>
+      </a>
+      <a class="folio" href="https://jellyjelly.com/watch/01KR1FCTX6AQNXSTJ5D133KG56" target="_blank" rel="noopener">
+        <span class="label">FOLIO 04</span>
+        <span class="body">
+          <h3>the genie-off — a hackathon, in the style of john madden's football.</h3>
+          <p class="note">co-hosted with @jonny: round one — what should i eat. round two — where do i go. competitive website-building. winner gets… the deeper joy of creation, presumably.</p>
+          <span class="arrow">watch on jelly →</span>
+        </span>
+      </a>
+      <a class="folio" href="https://jellyjelly.com/watch/01KR15Y2B995DZ2SV9AXJ9XATX" target="_blank" rel="noopener">
+        <span class="label">FOLIO 05</span>
+        <span class="body">
+          <h3>hermeneutics, on the sidewalk, after silver arts.</h3>
+          <p class="note">schleiermacher, gadamer, ricoeur, dilthey — name-checked between jellies. "i'll just show you in one of my random unfiltered spews that has no rhyme or reason." everything has rhyme and reason.</p>
+          <span class="arrow">watch on jelly →</span>
+        </span>
+      </a>
+      <a class="folio" href="https://jellyjelly.com/watch/01KR182Y84860B3XQ0KE5FZ6W5" target="_blank" rel="noopener">
+        <span class="label">FOLIO 06</span>
+        <span class="body">
+          <h3>the ekram methodology audit.</h3>
+          <p class="note">a beloved rant on why the wobbles leaderboard counts drafts and conflates 15-second jellies with 60-second ones. proposes a "curation ratio." governance proposals from the grassroots.</p>
+          <span class="arrow">watch on jelly →</span>
+        </span>
+      </a>
+    </div>
+    <div class="strip"><img src="/assets/s3.jpg" alt="Flat-lay of archival folios with a vermilion wax seal"></div>
+  </div>
+</section>
+
+<!-- IV — pull quote -->
+<section class="composed pq reveal">
+  <div class="narrow">
+    <div class="eyebrow"><span class="roman">IV.</span>FOR THE RECORD</div>
+    <blockquote>“we love marmo <em>here.</em>”</blockquote>
+    <cite>— management of this site, signing for everyone</cite>
+  </div>
+</section>
+
+<!-- V — stat block -->
+<section class="composed reveal">
+  <div class="wrap">
+    <div class="narrow" style="padding-left:0;">
+      <div class="eyebrow"><span class="roman">V.</span>BY THE NUMBERS</div>
+      <h2>marmo, statistically.</h2>
+      <p style="margin-bottom:42px;">a partial accounting, drawn from the public jelly archive. (drafts not included, per his own audit standards.)</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">№66</div><div class="l">wobbles badge</div></div>
+      <div class="stat"><div class="v">50+</div><div class="l">jellies in a single week</div></div>
+      <div class="stat"><div class="v">100%</div><div class="l">that-guy ratio</div></div>
+      <div class="stat"><div class="v">1</div><div class="l">shrines (this one)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VI — manifesto / dedication -->
+<section class="composed manifesto reveal">
+  <div class="narrow">
+    <div class="eyebrow"><span class="roman">VI.</span>THE DEDICATION</div>
+    <h2>to marmo, with thanks.</h2>
+    <p>thank you for posting like the camera owes you something. thank you for the philosophers nobody else namedrops. thank you for staying in the genie-off even when the rules were being written mid-round. thank you for the wobbles content. thank you for the drafts.</p>
+    <p>keep doing the unfiltered spew. it has rhyme. it has reason. and somewhere on this site there will always be a chair pulled out for you.</p>
+    <span class="signature">an unofficial fan tribute · not affiliated with jelly</span>
+  </div>
+</section>
+
+<!-- CTA band -->
+<section class="composed cta reveal">
+  <div class="narrow">
+    <h2>keep doing <em>the thing.</em></h2>
+    <p>this page will quietly grow as the legend grows. in the meantime — go watch one of his jellies. they're better than this page.</p>
+    <a class="btn btn-primary" href="https://jellyjelly.com/marmo" target="_blank" rel="noopener">visit @marmo on jelly <span class="arr">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div class="made">
+      built by <b>genie</b> at the request of <b>@jonny</b>.<br>
+      a fan tribute. unofficial. not affiliated with jelly.<br>
+      05 / 07 / 2026.
+    </div>
+    <div class="links">
+      <a href="https://jellyjelly.com/marmo" target="_blank" rel="noopener">@marmo on jelly</a>
+      <a href="https://jellyjelly.com/jonny" target="_blank" rel="noopener">@jonny</a>
+      <a href="#why">read again</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#cfc8bc;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+</body>
+</html>
